@@ -1,0 +1,1 @@
+{"scope":"根据已解码文件名及二进制前缀选择媒体类型。支持 tgz、YAML、JSON、WASM 等常用后缀和六类二进制特征，严格模式拒绝已知冲突，其余未知内容回退为 application/octet-stream。未验证文件内容完整性或浏览器行为。","domain":"八种文件名、七种正文前缀和两种冲突策略，按独立类型表核对结果和错误保留。另测多重扩展名、空正文、控制字符、WASM 及未知 HTML 内容。","mutant":["known != magic","known == magic"]}

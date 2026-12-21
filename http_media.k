@@ -1,9 +1,9 @@
 namespace http_media;
 import std;
-fn media_diagnostic(rc: i64) -> const u8[:] {
+inline fn media_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "invalid asset name"; } return "signature conflicts with extension";
 }
-fn extension(ext: const u8[:]) -> const u8[:] {
+inline fn extension(ext: const u8[:]) -> const u8[:] {
     if ext == "tgz" || ext == "gz" { return "application/gzip"; }
     if ext == "tar" { return "application/x-tar"; } if ext == "zip" { return "application/zip"; }
     if ext == "json" { return "application/json"; } if ext == "yaml" || ext == "yml" { return "application/yaml"; }
@@ -14,7 +14,7 @@ fn extension(ext: const u8[:]) -> const u8[:] {
     if ext == "svg" { return "image/svg+xml"; } if ext == "pdf" { return "application/pdf"; }
     return "";
 }
-fn signature(prefix: const u8[:]) -> const u8[:] {
+inline fn signature(prefix: const u8[:]) -> const u8[:] {
     if starts_with(prefix, "\x1f\x8b\x08") { return "application/gzip"; }
     if starts_with(prefix, "PK\x03\x04") || starts_with(prefix, "PK\x05\x06") { return "application/zip"; }
     if starts_with(prefix, "\x89PNG\r\n\x1a\n") { return "image/png"; }
